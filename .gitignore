@@ -1,0 +1,13 @@
+# ==============================
+# .NET
+# ==============================
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+*.log
+.vs/
+.vscode/
+TestResults/
+artifacts/
