@@ -19,6 +19,7 @@ export default function App() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'todos'>('todos');
+  const [search, setSearch] = useState('');
 
   const counts = useMemo(() => {
     const base: Record<string, number> = { todos: orders.length };
@@ -28,10 +29,20 @@ export default function App() {
     return base;
   }, [orders]);
 
-  const visibleOrders = useMemo(
-    () => (statusFilter === 'todos' ? orders : orders.filter((order) => order.status === statusFilter)),
-    [orders, statusFilter],
-  );
+  const visibleOrders = useMemo(() => {
+    const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR');
+
+    return orders.filter((order) => {
+      const matchesStatus = statusFilter === 'todos' || order.status === statusFilter;
+      const matchesSearch =
+        !normalizedSearch ||
+        order.id.toLocaleLowerCase('pt-BR').includes(normalizedSearch) ||
+        order.cliente.toLocaleLowerCase('pt-BR').includes(normalizedSearch) ||
+        order.produto.toLocaleLowerCase('pt-BR').includes(normalizedSearch);
+
+      return matchesStatus && matchesSearch;
+    });
+  }, [orders, search, statusFilter]);
 
   const selectedOrder = orders.find((order) => order.id === selectedId);
 
@@ -73,6 +84,17 @@ export default function App() {
             </div>
           </div>
 
+          <label className="search" htmlFor="order-search">
+            <span className="sr-only">Pesquisar pedido</span>
+            <input
+              id="order-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Pesquisar por ID, cliente ou produto"
+            />
+          </label>
+
           {error && <p className="alert alert--error">{error}</p>}
 
           <OrdersTable
@@ -80,6 +102,11 @@ export default function App() {
             loading={loading}
             recentlyChanged={recentlyChanged}
             onSelect={setSelectedId}
+            emptyMessage={
+              orders.length > 0
+                ? 'Nenhum pedido encontrado para os filtros informados.'
+                : undefined
+            }
           />
         </section>
       </main>

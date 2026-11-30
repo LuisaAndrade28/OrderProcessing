@@ -7,15 +7,16 @@ interface Props {
   loading: boolean;
   recentlyChanged: Record<string, true>;
   onSelect: (orderId: string) => void;
+  emptyMessage?: string;
 }
 
-export function OrdersTable({ orders, loading, recentlyChanged, onSelect }: Props) {
+export function OrdersTable({ orders, loading, recentlyChanged, onSelect, emptyMessage }: Props) {
   if (loading && orders.length === 0) {
     return <p className="empty">Carregando pedidos...</p>;
   }
 
   if (orders.length === 0) {
-    return <p className="empty">Nenhum pedido ainda. Crie o primeiro no formulário acima.</p>;
+    return <p className="empty">{emptyMessage ?? 'Nenhum pedido ainda. Crie o primeiro no formulário acima.'}</p>;
   }
 
   return (
