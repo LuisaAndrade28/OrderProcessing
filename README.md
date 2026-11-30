@@ -16,7 +16,6 @@ Ao criar um pedido, a API persiste os dados e grava o evento `OrderCreated` na *
 - [Regras de negócio](#regras-de-negócio)
 - [Diferenciais implementados](#diferenciais-implementados)
 - [Estrutura do repositório](#estrutura-do-repositório)
-- [Desenvolvimento local (sem Docker)](#desenvolvimento-local-sem-docker)
 - [Testes](#testes)
 - [Decisões de projeto](#decisões-de-projeto)
 
@@ -24,7 +23,7 @@ Ao criar um pedido, a API persiste os dados e grava o evento `OrderCreated` na *
 
 ## Arquitetura
 
-![Diagrama de Arquitetura](./docs/diagram.png)
+![Diagrama de arquitetura](https://raw.githubusercontent.com/LuisaAndrade28/OrderProcessing/main/docs/diagrama.png)
 
 Fluxo de uma criação de pedido:
 
