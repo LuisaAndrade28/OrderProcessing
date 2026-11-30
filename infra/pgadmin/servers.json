@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Order Processing (postgres)",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "orderprocessing",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "Comment": "Banco do ambiente local subido via docker compose."
+    }
+  }
+}
